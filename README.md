@@ -1,50 +1,52 @@
-# Welcome to Student Details App!
+# Student Details App
 
-Hey there! 👋 I'm Manu Bharadwaj. If you find this project useful or interesting, don't forget to give it a ⭐️.
+A full-stack learning project for managing student records through a React interface and a Spring Boot REST API.
 
-## About Me
+## Technology stack
 
-I'm Manu Bharadwaj, a passionate Software Engineer. 
+React 18, Material UI; Java 17, Spring Boot 3.1.2, Spring Data JPA and MySQL.
 
-## Features
+## Architecture
 
-- 📦 React, My-Sql & Java-SpringBoot.
+```text
+student-system-frontend → REST controller → service → repository → MySQL
+```
 
-## Getting Started
+- [Backend](Student-System): controller, service and persistence layers.
+- [Frontend](student-system-frontend): React application.
 
-To get started with this project, follow these simple steps:
+## REST API
 
-1.Clone the repository.
+- POST /student/add — save a student
+- GET /student/getAll — list students
 
-2.Start Changing the Code according to your expectations. 
+## Local setup
 
+Prerequisites: Java 17, Node.js/npm and a running MySQL instance. Create the database `Full Stack` or override the datasource URL. Set your own database credentials using Spring Boot environment variables; do not reuse or commit passwords.
 
-## How to Contribute
+From the repository root, in separate terminals:
 
-If you'd like to contribute to this project, follow these steps:
+```bash
+cd Student-System
+bash mvnw spring-boot:run
+```
 
-1. Fork the repository
-2. Create a new branch
-3. Make your changes and commit them
-4. Push to your fork and open a pull request
+```bash
+cd student-system-frontend
+npm ci
+npm start
+```
 
-For major changes, please open an issue first to discuss what you would like to change.
+The frontend normally runs on port 3000 and Spring Boot on port 8080. Check local configuration if these differ.
 
-## Issues and Support
+## Screenshots
 
-If you encounter any issues or have questions, feel free to open an issue. I'll do my best to help you out.
+![Application screenshot](Sample-UI-1.PNG)
 
-## Connect with Me
+## Verification and limitations
 
-- [LinkedIn](https://www.linkedin.com/in/manu-bharadwaj-3507a345/)
+Backend test command: `bash mvnw test` from the backend directory. Frontend build: `npm run build` from the frontend directory. These commands have not been executed as part of this documentation update. Review database credential handling, validation and error handling before deployment.
 
-Let's connect and share our thoughts!
+## License
 
----
-
-**If you find this project helpful, please consider giving it a ⭐️!**
-
-Thank you for stopping by! 🌟
-
-
-
+See [LICENSE](LICENSE).
